@@ -4,3 +4,6 @@ metadata:
   name: argocd-cm
 data:
   kustomize.buildOptions: "--enable-alpha-plugins --enable-exec"
+  # how often to poll git for changes (default 180s + up to 60s jitter)
+  timeout.reconciliation: 60s
+  timeout.reconciliation.jitter: 10s

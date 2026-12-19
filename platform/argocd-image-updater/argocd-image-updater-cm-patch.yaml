@@ -4,6 +4,8 @@ metadata:
   name: argocd-image-updater-config
 data:
   log.level: info
+  # how often to poll registries for new tags (default 2m)
+  interval: 30s
   git.commit-message-template: |
     build: automatic update of {{ .AppName }}
 
