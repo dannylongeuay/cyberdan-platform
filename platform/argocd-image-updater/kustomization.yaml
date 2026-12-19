@@ -14,6 +14,7 @@ resources:
   - wedding-image-updater.yaml
   - vizzini-image-updater.yaml
   - tabs-image-updater.yaml
+  - spacemolt-image-updater.yaml
 
 patches:
   - path: argocd-image-updater-cm-patch.yaml

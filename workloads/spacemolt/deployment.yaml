@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spacemolt
+  namespace: spacemolt
+  labels:
+    app: spacemolt
+spec:
+  replicas: 1
+  # Never run two bots on the same account at once, even during a rollout
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: spacemolt
+  template:
+    metadata:
+      labels:
+        app: spacemolt
+    spec:
+      containers:
+        - name: spacemolt
+          image: ghcr.io/dannylongeuay/spacemolt
+          envFrom:
+            - secretRef:
+                name: spacemolt-clerk-api-key
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
