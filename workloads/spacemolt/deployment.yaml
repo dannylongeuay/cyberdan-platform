@@ -24,6 +24,9 @@ spec:
           envFrom:
             - secretRef:
                 name: spacemolt-clerk-api-key
+            # DATABASE_URL (pooled) and DATABASE_URL_UNPOOLED (direct) for Neon
+            - secretRef:
+                name: spacemolt-database
           resources:
             requests:
               cpu: 50m
