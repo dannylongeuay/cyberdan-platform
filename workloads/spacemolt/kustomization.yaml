@@ -5,4 +5,4 @@ resources:
   - deployment.yaml
 images:
   - name: ghcr.io/dannylongeuay/spacemolt
-    newTag: 1.16.0
+    newTag: 1.16.1
